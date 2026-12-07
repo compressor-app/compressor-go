@@ -1,0 +1,38 @@
+name: Release
+
+# Conventional commits (feat:, fix:, ...) on main keep a release PR open (release-please).
+# Merging that PR bumps the version, updates CHANGELOG.md, creates the vX.Y.Z tag and the
+# GitHub release. The tag is the release; the last job tells the Go proxy.
+# How to publish, and what has to be set up once: PUBLISHING.md in compressor-app/mono.
+
+on:
+  push:
+    branches: [main]
+
+permissions: {}
+
+jobs:
+  release:
+    name: Release PR
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    outputs:
+      release_created: ${{ steps.rp.outputs.release_created }}
+      tag_name: ${{ steps.rp.outputs.tag_name }}
+    steps:
+      - id: rp
+        uses: googleapis/release-please-action@v4
+
+  proxy:
+    name: Tell the Go module proxy
+    needs: release
+    if: needs.release.outputs.release_created == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - run: curl -fsS --retry 5 --retry-delay 10 --retry-all-errors "https://proxy.golang.org/github.com/compressor-app/compressor-go/@v/${TAG}.info"
+        env:
+          TAG: ${{ needs.release.outputs.tag_name }}

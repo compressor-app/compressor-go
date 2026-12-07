@@ -1,0 +1,14 @@
+{
+  "$schema": "https://raw.githubusercontent.com/googleapis/release-please/main/schemas/config.json",
+  "bootstrap-sha": "d2672c6dc5ffb10eaf6578d8ea6fe53bfb2480b2",
+  "include-component-in-tag": false,
+  "packages": {
+    ".": {
+      "release-type": "go",
+      "bump-minor-pre-major": true,
+      "extra-files": [
+        "compressor.go"
+      ]
+    }
+  }
+}
