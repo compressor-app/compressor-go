@@ -386,7 +386,7 @@ The SDK follows the API one to one, so the API documentation is also the referen
 | Background jobs | [Async Processing](https://compressor.app/docs/api/async-workflows/async-processing), [Polling](https://compressor.app/docs/api/async-workflows/polling) |
 | Webhooks and signatures | [Webhooks](https://compressor.app/docs/api/async-workflows/webhooks) |
 | Images, video, audio, documents | [Images](https://compressor.app/docs/api/processing/images), [Video](https://compressor.app/docs/api/processing/video), [Audio](https://compressor.app/docs/api/processing/audio), [Documents](https://compressor.app/docs/api/processing/documents) |
-| Saving results to your own bucket | [External Storage](https://compressor.app/docs/api/storage/aws-s3) |
+| Saving results to your own bucket | [External Storage](https://compressor.app/docs/api/storage) |
 
 ## Other SDKs
 
